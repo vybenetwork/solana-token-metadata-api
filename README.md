@@ -45,7 +45,7 @@ Get from clone to running app in four commands:
 
 ```bash
 git clone https://github.com/vybenetwork/solana-token-metadata-api.git
-cd solana-token-stats-metadata-api
+cd solana-token-metadata-api
 npm install
 cp .env.example .env
 # Edit .env and set VYBE_API_KEY=your_api_key_here
@@ -286,7 +286,7 @@ You’ll need a Vybe API key to run this demo.
 ## Project Structure
 
 ```
-solana-token-stats-metadata-api/
+solana-token-metadata-api/
 ├── .env.example       # Copy to .env, fill in VYBE_API_KEY
 ├── .nvmrc             # Node version (22)
 ├── tsconfig.json      # TypeScript strict mode
@@ -322,7 +322,7 @@ solana-token-stats-metadata-api/
 
 ```bash
 git clone https://github.com/vybenetwork/solana-token-metadata-api.git
-cd solana-token-stats-metadata-api
+cd solana-token-metadata-api
 ```
 
 ### 2. Install dependencies
