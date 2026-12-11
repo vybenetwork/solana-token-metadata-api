@@ -9,7 +9,7 @@ Source: https://solana-token-metadata-api.vybenetwork.com/
 
 Explore SPL and Token-2022 token stats with the Vybe Solana API: metadata, market cap, top holders, top traders, trade history and exportable analytics.
 
-VybeToken stats
+Vybe Token stats
 
 ## Metadata, holders, traders, and trades
 
@@ -19,15 +19,15 @@ Trade rows for the mint load with program labels. Holder share and 30-day trader
 
 ### Endpoints Used:
 
-- Token Details API `GET /v4/tokens/{mintAddress}`
+- Token Details API `GET /v4/tokens/{mintAddress}``
 
-- Token Trade History API `GET /v4/trades`
+- Token Trade History API `GET /v4/trades``
 
-- Top Token Holders API `GET /v4/tokens/{mintAddress}/top-holders`
+- Top Token Holders API `GET /v4/tokens/{mintAddress}/top-holders``
 
-- Labeled Programs API `GET /v4/programs/labeled-program-accounts`
+- Labeled Programs API `GET /v4/programs/labeled-program-accounts``
 
-- Top Token Traders API `GET /v4/wallets/top-traders`
+- Top Token Traders API `GET /v4/wallets/top-traders``
 
 ### Token details
 
