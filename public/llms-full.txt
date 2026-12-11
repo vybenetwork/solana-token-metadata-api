@@ -1,0 +1,70 @@
+# Solana Token Metadata API
+
+> This file is the text of the site in one place. For the short index, use llms.txt.
+
+> Explore SPL and Token-2022 token stats with the Vybe Solana API: metadata, market cap, top holders, top traders, trade history and exportable analytics.
+
+# Solana Token Metadata API
+Source: https://solana-token-metadata-api.vybenetwork.com/
+
+Explore SPL and Token-2022 token stats with the Vybe Solana API: metadata, market cap, top holders, top traders, trade history and exportable analytics.
+
+VybeToken stats
+
+## Metadata, holders, traders, and trades
+
+This free demo showcases the token endpoints. Enter a mint for its name, symbol, market cap, 24-hour volume, top holders, and top traders. Price and supply sit on that response, with the logo if present.
+
+Trade rows for the mint load with program labels. Holder share and 30-day trader PnL load next to those trades for the same mint you entered. A free API key on Vybe is enough to start. Paid plans raise the rate limit.
+
+### Endpoints Used:
+
+- Token Details API `GET /v4/tokens/{mintAddress}`
+
+- Token Trade History API `GET /v4/trades`
+
+- Top Token Holders API `GET /v4/tokens/{mintAddress}/top-holders`
+
+- Labeled Programs API `GET /v4/programs/labeled-program-accounts`
+
+- Top Token Traders API `GET /v4/wallets/top-traders`
+
+### Token details
+
+Name, symbol, market cap, and 24-hour volume for the mint.
+
+### Top holders
+
+Largest holders and the share of supply each one holds.
+
+### Top traders
+
+Wallets ranked by 30-day realized PnL on that mint.
+
+### Trades
+
+Recent trades for the mint, with program addresses labeled.
+
+Also answered here
+
+### What loads for one mint?
+
+Token details, top holders, 30-day top traders, and recent trades for the mint you enter.
+
+### How do I get a Vybe API key?
+
+Generate a free API key on Vybe. A free key starts your first calls. Paid plans raise the rate limit.
+
+### Is Token Details on the free plan?
+
+Yes. The Free plan includes Token Details, the lowest tier. A free key can call this endpoint.
+
+## Token Stats & Metadata
+
+## Last 1000 Trades Summary
+
+## Top Traders (By Realized PnL, 30d)
+
+## Top 100 Holders (By % Supply)
+
+## Error
