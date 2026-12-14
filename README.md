@@ -12,7 +12,7 @@
 
 This repository fetches a token's top traders (highest PNLs), top holders and whales, and comprehensive Solana token stats and metadata for any Token-2022 or SPL token. Use this project as a reference implementation or starter kit for building Solana analytics dashboards, token explorers, and on-chain data products. It includes a production-ready Node.js backend and a modern frontend that showcase how to integrate Vybe’s endpoints for price, volume, market cap, holders, trades, programs, and token symbols.
 
-Try the live demo: [`https://solana-token-metadata-api.vybenetwork.com`](https://solana-token-metadata-api.vybenetwork.com?utm_source=token-metadata-api-readme&utm_medium=referral)
+Try the live demo: [https://solana-token-metadata-api.vybenetwork.com](https://solana-token-metadata-api.vybenetwork.com?utm_source=token-metadata-api-readme&utm_medium=referral)
 
 Use this project as a reference implementation or starter kit for building Solana analytics dashboards, token explorers, and on-chain data products powered by Vybe’s high-performance Solana token data API.
 
@@ -63,7 +63,7 @@ Then open **http://localhost:3000**, explore the preloaded BONK analytics, or en
 | `PORT` | No | Server port | `3000` |
 | `TUNNEL` | No | Set to `1` to run with Cloudflare Tunnel | `1` |
 
-Get your API key at [`https://vybe.fyi/api-pricing`](https://vybe.fyi/api-pricing?utm_source=token-metadata-api-readme&utm_medium=referral).
+Get your API key at [https://vybe.fyi/api-pricing](https://vybe.fyi/api-pricing?utm_source=token-metadata-api-readme&utm_medium=referral).
 
 ---
 
