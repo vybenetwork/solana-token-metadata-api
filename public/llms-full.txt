@@ -1,6 +1,6 @@
 # Solana Token Metadata API
 
-> This file is the text of the site in one place. For the short index, use https://solana-token-metadata-api.vybenetwork.com/llms.txt.
+> This file is the text of the site in one place, plus the API details a coding agent needs to call the same endpoints. For the short index, use https://solana-token-metadata-api.vybenetwork.com/llms.txt.
 
 # Home
 Source: https://solana-token-metadata-api.vybenetwork.com/
@@ -25,6 +25,63 @@ Enter a mint and the page loads its name, symbol, market cap, and 24-hour volume
 - Top Token Traders API: `GET /v4/wallets/top-traders`
 
 The demo page is free to use. Token Details is on the Free plan, the lowest tier. A free API key starts the first calls. Paid plans raise the rate limit.
+
+# Calling the API
+
+## Base URL and auth
+- Base URL: `https://api.vybenetwork.xyz`
+- Send your key in the `X-API-KEY` header, with `Accept: application/json`.
+- Get a free key: https://vybe.fyi/api-pricing
+- Plans and rate limits: https://docs.vybenetwork.com/docs/plans-rate-limits
+
+```bash
+curl -s "https://api.vybenetwork.xyz/v4/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" \
+  -H "X-API-KEY: $VYBE_API_KEY" \
+  -H "Accept: application/json"
+```
+
+## Token Details
+`GET /v4/tokens/{mintAddress}`. Path parameter: `mintAddress` (base58 SPL or Token-2022 mint). No query parameters.
+
+Response fields include `symbol`, `name`, `mintAddress`, `priceUsd`, `marketCapUsd`, `decimals`, `logoUrl`, `category`, `currentSupply`, `price1d`, `price7d`, `volume24hUsd`, `holders`. Numeric values can arrive as strings, so parse them before doing math.
+
+```json
+{
+  "mintAddress": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "symbol": "BONK",
+  "name": "Bonk",
+  "decimals": 5,
+  "priceUsd": "0.00001234",
+  "marketCapUsd": "1234567890",
+  "volume24hUsd": "12345678",
+  "holders": 123456
+}
+```
+(Values are illustrative.)
+
+## Top Holders
+`GET /v4/tokens/{mintAddress}/top-holders`. Top 100 holders, refreshed every 3 hours.
+Query: `limit` (max 100), `page` (0-indexed), `sortByAsc` or `sortByDesc` (`rank`, `valueUsd`, `balance`, `percentageOfSupplyHeld`). The demo uses `page=0&limit=100&sortByDesc=percentageOfSupplyHeld`.
+
+## Trades
+`GET /v4/trades`. Most recent trades for a base token.
+Query: `mintAddress` (required), `limit` (max 1000), `page` (default 0), `sortByDesc` (for example `blockTime`). The demo pulls the last 1000 trades and aggregates them by program, market and quote token.
+
+## Labeled Programs
+`GET /v4/programs/labeled-program-accounts?programAddress=...`. Returns the label for a program address. Response shape: `{ programs?: [{ programAddress, name?, labels?: string[] }] }`.
+
+## Top Traders
+`GET /v4/wallets/top-traders`. Top 100 wallets by realized PnL for a token.
+Query: `mintAddress` (required), `resolution` (default `30d`), `sortByDesc` (default `realizedPnlUsd`), `limit` (max 100).
+
+## Errors
+- 403 Forbidden: missing or wrong key, a key without access to that endpoint, or an IP-restricted key called from another server.
+- Timeouts or 5xx under load: retry with a short delay. The demo uses a 60-second timeout and retries up to 5 times, 2 seconds apart.
+- Keep request bursts low on the free plan. The demo staggers its calls in stages, 2 seconds apart.
+
+## For AI agents
+- Solana MCP by Vybe (hosted): `https://mcp.vybenetwork.xyz`. Gives MCP clients (Claude, Cursor, Codex and others) endpoint lookup and live Vybe API calls. Setup: https://docs.vybenetwork.com/docs/mcp
+- Source code: https://github.com/vybenetwork/solana-token-metadata-api (Node.js + TypeScript; agent instructions in AGENTS.md)
 
 ## Demo
 - [Solana Token Metadata API](https://solana-token-metadata-api.vybenetwork.com/): Free browser demo of the token endpoints. Enter a mint to test metadata, holders, traders, and trades.

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "vybe-solana-api": {
+      "url": "https://mcp.vybenetwork.xyz"
+    }
+  }
+}

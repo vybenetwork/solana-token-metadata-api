@@ -19,10 +19,16 @@ Enter a mint and the page loads its name, symbol, market cap, and 24-hour volume
 - Labeled Programs API: `GET /v4/programs/labeled-program-accounts`
 - Top Token Traders API: `GET /v4/wallets/top-traders`
 
+Base URL `https://api.vybenetwork.xyz`. Send your key in the `X-API-KEY` header.
+
 The demo page is free to use. Token Details is on the Free plan, the lowest tier. A free API key starts the first calls. Paid plans raise the rate limit.
 
 ## Demo
 - [Solana Token Metadata API](https://solana-token-metadata-api.vybenetwork.com/): Free browser demo of the token endpoints. Enter a mint to test metadata, holders, traders, and trades.
+
+## For AI agents
+- [Solana MCP by Vybe](https://docs.vybenetwork.com/docs/mcp): Hosted MCP server at `https://mcp.vybenetwork.xyz` for endpoint lookup and live Vybe API calls from Claude, Cursor, Codex and other MCP clients.
+- [Source code](https://github.com/vybenetwork/solana-token-metadata-api): Node.js + TypeScript starter kit. Agent instructions are in AGENTS.md.
 
 ## Docs
 - [Token Details Guide](https://docs.vybenetwork.com/docs/token-details-spl-token-2022.md)
@@ -34,4 +40,4 @@ The demo page is free to use. Token Details is on the Free plan, the lowest tier
 
 ## Full content
 
-- [Full content](https://solana-token-metadata-api.vybenetwork.com/llms-full.txt): The homepage text in one file.
+- [Full content](https://solana-token-metadata-api.vybenetwork.com/llms-full.txt): The homepage text plus request, response and error details in one file.
